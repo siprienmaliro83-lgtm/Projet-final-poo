@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-3">Classement general</h3>
+<div class="card">
+    <div class="card-body">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Rang</th>
+                    <th>Nom</th>
+                    <th>Moyenne</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for item in classement %}
+                <tr>
+                    <td>{{ item.rang }}</td>
+                    <td>{{ item.nom }}</td>
+                    <td>{{ "%.2f"|format(item.moyenne) }}</td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="3" class="text-center text-muted">Aucun eleve a classer.</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

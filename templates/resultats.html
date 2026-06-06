@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h3>Resultats de {{ eleve.nom }}</h3>
+        <p class="text-muted mb-0">Moyenne : {{ "%.2f"|format(eleve.calculer_moyenne()) }}</p>
+    </div>
+    <a class="btn btn-primary" href="{{ url_for('notes.ajouter_note') }}">Ajouter une note</a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Matiere</th>
+                    <th>Valeur</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for note in notes %}
+                <tr>
+                    <td>{{ note.matiere }}</td>
+                    <td>{{ "%.2f"|format(note.valeur) }}</td>
+                    <td class="d-flex gap-2">
+                        <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('notes.modifier_note', note_id=note.id) }}">Modifier</a>
+                        <form method="post" action="{{ url_for('notes.supprimer_note', note_id=note.id) }}" onsubmit="return confirm('Supprimer cette note ?');">
+                            <button class="btn btn-sm btn-outline-danger" type="submit">Supprimer</button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="3" class="text-center text-muted">Aucune note pour cet eleve.</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

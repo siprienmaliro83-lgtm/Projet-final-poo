@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card stat-card">
+            <div class="card-body">
+                <h6>Total eleves</h6>
+                <h2>{{ stats.total_eleves }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card">
+            <div class="card-body">
+                <h6>Total notes</h6>
+                <h2>{{ stats.total_notes }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card">
+            <div class="card-body">
+                <h6>Moyenne generale</h6>
+                <h2>{{ "%.2f"|format(stats.moyenne_generale) }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <h4 class="mb-3">Bienvenue</h4>
+        <p>Cette application permet de gerer les eleves, leurs notes et le classement general.</p>
+        <div class="d-flex gap-2">
+            <a class="btn btn-primary" href="{{ url_for('eleves.ajouter_eleve') }}">Ajouter un eleve</a>
+            <a class="btn btn-outline-primary" href="{{ url_for('notes.ajouter_note') }}">Ajouter une note</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Liste des eleves</h3>
+    <a class="btn btn-primary" href="{{ url_for('eleves.ajouter_eleve') }}">Nouvel eleve</a>
+</div>
+
+<div class="card">
+    <div class="card-body table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nom</th>
+                    <th>Moyenne</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for eleve in eleves %}
+                <tr>
+                    <td>{{ eleve.id }}</td>
+                    <td>{{ eleve.nom }}</td>
+                    <td>{{ "%.2f"|format(eleve.calculer_moyenne()) }}</td>
+                    <td class="d-flex gap-2 flex-wrap">
+                        <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('eleves.modifier_eleve', eleve_id=eleve.id) }}">Modifier</a>
+                        <a class="btn btn-sm btn-outline-primary" href="{{ url_for('eleves.resultats_eleve', eleve_id=eleve.id) }}">Resultats</a>
+                        <form method="post" action="{{ url_for('eleves.supprimer_eleve', eleve_id=eleve.id) }}" onsubmit="return confirm('Supprimer cet eleve ?');">
+                            <button class="btn btn-sm btn-outline-danger" type="submit">Supprimer</button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="4" class="text-center text-muted">Aucun eleve enregistre.</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

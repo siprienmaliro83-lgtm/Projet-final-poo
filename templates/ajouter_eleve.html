@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <div class="card-body">
+        <h3 class="mb-4">{{ "Modifier un eleve" if eleve else "Ajouter un eleve" }}</h3>
+        <form method="post">
+            <div class="mb-3">
+                <label class="form-label">Nom de l'eleve</label>
+                <input type="text" class="form-control" name="nom" value="{{ eleve.nom if eleve else '' }}" required>
+            </div>
+            <button type="submit" class="btn btn-primary">{{ "Mettre a jour" if eleve else "Enregistrer" }}</button>
+            <a class="btn btn-outline-secondary" href="{{ url_for('eleves.lister_eleves') }}">Retour</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
